@@ -1,57 +1,59 @@
-public class OOPSBannerUC3 {
+public class OOPSBannerUC4 {
 
     public static void main(String[] args) {
 
-        System.out.println("OOPS Banner App - UC3");
+        System.out.println("OOPS Banner App - UC4");
         System.out.println();
 
-        // Line 1
-        System.out.println(String.join(" ",
+        
+        String[] banner = new String[7];
+
+        
+        banner[0] = String.join(" ",
                 "*********",
                 "*********",
                 "*********",
-                " ********"));
+                " ********");
 
-        // Line 2
-        System.out.println(String.join(" ",
+        banner[1] = String.join(" ",
                 "**     **",
                 "**     **",
                 "**     **",
-                "**      "));
+                "**      ");
 
-        // Line 3
-        System.out.println(String.join(" ",
+        banner[2] = String.join(" ",
                 "**     **",
                 "**     **",
                 "**     **",
-                "**      "));
+                "**      ");
 
-        // Line 4
-        System.out.println(String.join(" ",
+        banner[3] = String.join(" ",
                 "**     **",
                 "**     **",
                 "*********",
-                " ********"));
+                " ********");
 
-        // Line 5
-        System.out.println(String.join(" ",
+        banner[4] = String.join(" ",
                 "**     **",
                 "**     **",
                 "**      ",
-                "       **"));
+                "       **");
 
-        // Line 6
-        System.out.println(String.join(" ",
+        banner[5] = String.join(" ",
                 "**     **",
                 "**     **",
                 "**      ",
-                "       **"));
+                "       **");
 
-        // Line 7
-        System.out.println(String.join(" ",
+        banner[6] = String.join(" ",
                 "*********",
                 "*********",
                 "**      ",
-                "******** "));
+                "******** ");
+
+        
+        for (String line : banner) {
+            System.out.println(line);
+        }
     }
 }
