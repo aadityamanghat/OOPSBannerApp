@@ -1,57 +1,62 @@
-public class OOPSBannerUC5 {
+public class OOPSBannerUC6 {
 
     public static void main(String[] args) {
 
-        System.out.println("OOPS Banner App - UC5");
+        System.out.println("OOPS Banner App - UC6");
         System.out.println();
 
-        String[] banner = {
+        String[] oPattern = getOPattern();
+        String[] pPattern = getPPattern();
+        String[] sPattern = getSPattern();
 
-            String.join(" ",
-                    "*********",
-                    "*********",
-                    "*********",
-                    " ********"),
+        String[] banner = new String[7];
 
-            String.join(" ",
-                    "**     **",
-                    "**     **",
-                    "**     **",
-                    "**      "),
-
-            String.join(" ",
-                    "**     **",
-                    "**     **",
-                    "**     **",
-                    "**      "),
-
-            String.join(" ",
-                    "**     **",
-                    "**     **",
-                    "*********",
-                    " ********"),
-
-            String.join(" ",
-                    "**     **",
-                    "**     **",
-                    "**      ",
-                    "       **"),
-
-            String.join(" ",
-                    "**     **",
-                    "**     **",
-                    "**      ",
-                    "       **"),
-
-            String.join(" ",
-                    "*********",
-                    "*********",
-                    "**      ",
-                    "******** ")
-        };
+        for (int i = 0; i < 7; i++) {
+            banner[i] = String.join(" ",
+                    oPattern[i],
+                    oPattern[i],
+                    pPattern[i],
+                    sPattern[i]);
+        }
 
         for (String line : banner) {
             System.out.println(line);
         }
+    }
+
+    static String[] getOPattern() {
+        return new String[]{
+                "*********",
+                "**     **",
+                "**     **",
+                "**     **",
+                "**     **",
+                "**     **",
+                "*********"
+        };
+    }
+
+    static String[] getPPattern() {
+        return new String[]{
+                "*********",
+                "**     **",
+                "**     **",
+                "*********",
+                "**      ",
+                "**      ",
+                "**      "
+        };
+    }
+
+    static String[] getSPattern() {
+        return new String[]{
+                " ********",
+                "**      ",
+                "**      ",
+                " ********",
+                "       **",
+                "       **",
+                "******** "
+        };
     }
 }
