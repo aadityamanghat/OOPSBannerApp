@@ -1,90 +1,78 @@
-public class OOPSBannerUC7 {
+import java.util.HashMap;
+import java.util.Map;
 
-    private static class CharacterPatternMap {
+public class OOPSBannerApp {
 
-        private final char character;
-        private final String[] pattern;
+    static class BannerCharacterArray {
+        String[] pattern;
 
-        public CharacterPatternMap(char character, String[] pattern) {
-            this.character = character;
+        BannerCharacterArray(String[] pattern) {
             this.pattern = pattern;
         }
 
-        public char getCharacter() {
-            return character;
-        }
-
-        public String[] getPattern() {
+        String[] getPattern() {
             return pattern;
         }
     }
 
-    public static StringBuilder[] initializeBannerLines(int height) {
-        StringBuilder[] bannerLines = new StringBuilder[height];
-        for (int i = 0; i < height; i++) {
-            bannerLines[i] = new StringBuilder();
-        }
-        return bannerLines;
+    public static Map<Character, BannerCharacterArray> buildCharacterPatternMap() {
+
+        Map<Character, BannerCharacterArray> map = new HashMap<>();
+
+        map.put('O', new BannerCharacterArray(new String[]{
+                " ***** ",
+                "*     *",
+                "*     *",
+                "*     *",
+                " ***** "
+        }));
+
+        map.put('P', new BannerCharacterArray(new String[]{
+                "*****  ",
+                "*    * ",
+                "*****  ",
+                "*      ",
+                "*      "
+        }));
+
+        map.put('S', new BannerCharacterArray(new String[]{
+                " ***** ",
+                "*      ",
+                " ***** ",
+                "      *",
+                " ***** "
+        }));
+
+        return map;
     }
 
-    public static void appendCharacterPattern(StringBuilder[] bannerLines, CharacterPatternMap patternMap) {
-        String[] pattern = patternMap.getPattern();
-        for (int i = 0; i < bannerLines.length; i++) {
-            bannerLines[i].append(pattern[i]).append("  ");
-        }
-    }
+    public static void renderBanner(String message, Map<Character, BannerCharacterArray> map) {
 
-    public static void printBanner(StringBuilder[] bannerLines) {
-        for (StringBuilder line : bannerLines) {
+        int height = 5;
+
+        for (int row = 0; row < height; row++) {
+
+            StringBuilder line = new StringBuilder();
+
+            for (char ch : message.toCharArray()) {
+
+                BannerCharacterArray pattern = map.get(ch);
+
+                if (pattern != null) {
+                    line.append(pattern.getPattern()[row]).append("  ");
+                }
+            }
+
             System.out.println(line.toString());
         }
     }
 
     public static void main(String[] args) {
 
-        String[] oPattern = {
-                " ***** ",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *",
-                " ***** "
-        };
+        String message = "OOPS";
 
-        String[] pPattern = {
-                " ***** ",
-                "*     *",
-                "*     *",
-                " ***** ",
-                "*      ",
-                "*      ",
-                "*      "
-        };
+        Map<Character, BannerCharacterArray> patternMap = buildCharacterPatternMap();
 
-        String[] sPattern = {
-                " ***** ",
-                "*      ",
-                "*      ",
-                " ***** ",
-                "      *",
-                "      *",
-                " ***** "
-        };
-
-        CharacterPatternMap charO1 = new CharacterPatternMap('O', oPattern);
-        CharacterPatternMap charO2 = new CharacterPatternMap('O', oPattern);
-        CharacterPatternMap charP = new CharacterPatternMap('P', pPattern);
-        CharacterPatternMap charS = new CharacterPatternMap('S', sPattern);
-
-        CharacterPatternMap[] word = {charO1, charO2, charP, charS};
-
-        StringBuilder[] bannerLines = initializeBannerLines(7);
-
-        for (CharacterPatternMap character : word) {
-            appendCharacterPattern(bannerLines, character);
-        }
-
-        printBanner(bannerLines);
+        renderBanner(message, patternMap);
     }
 }
